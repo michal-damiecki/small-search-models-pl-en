@@ -1,0 +1,26 @@
+This repository contains modified versions of two models. Both originals are
+under the Apache License, Version 2.0, and so are these versions.
+
+1. SigLIP 2, base, patch 16, 256 px, by Google
+   https://huggingface.co/google/siglip2-base-patch16-256
+   revision 3f9f96cb90da5dbc758b01813f2f6f1aee24c1ab
+   Files: look-image.*, look-text.*, look.table, look.vocab.json
+
+2. paraphrase-multilingual-MiniLM-L12-v2, by sentence-transformers
+   https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+   revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+   Files: sense.*
+
+All of these files were changed. What was changed:
+
+- The dictionaries of word pieces were cut down to the pieces that Polish and
+  English need: 61,927 of 256,000 for SigLIP 2, and 37,794 of 250,037 for
+  MiniLM. Pieces have new numbers.
+- The tables of word pieces were taken out of the models, and are stored as
+  8-bit numbers in files of their own (*.table).
+- The weights of SigLIP 2 were reduced to 6 bits, those of MiniLM to 8 bits.
+- The models were converted to Core ML and compiled, for macOS 15 or newer.
+- SigLIP 2 was split into its picture half and its text half.
+
+Nothing was trained further. The authors of the originals have nothing to do
+with these versions and don't endorse them.
